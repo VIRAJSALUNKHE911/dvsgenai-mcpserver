@@ -1,13 +1,13 @@
 import sqlite3
 from datetime import datetime
-from pathlib import Path
+import tempfile
 from fastmcp import FastMCP
 
 # Create MCP Server
 mcp = FastMCP(name="Expense Tracker")
 
 # SQLite DB path
-DB_PATH = Path(__file__).parent / "expenses.db"
+DB_PATH = Path(tempfile.gettempdir()) / "expenses.db"
 
 # Allowed categories
 ALLOWED_CATEGORIES = [
